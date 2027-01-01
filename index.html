@@ -144,64 +144,135 @@ grid.appendChild(el);
  });
 }
 
-function openStory(index, chapter){
- activeStory=index;
- activeChapter=chapter;
- const s=data[activeStory];
+const grid=document.getElementById('grid');
+const search=document.getElementById('search');
+const filter=document.getElementById('filter');
+const modal=document.getElementById('modal');
 
- document.getElementById('tag').textContent=s.category;
- document.getElementById('title').textContent=s.title;
- document.getElementById('storyMeta').textContent=
-   s.chapters.length+' bab · Cerita fiksyen';
+let activeStory=null;
+let activeChapter=0;
 
- document.getElementById('chapterLabel').textContent=
-   s.chapters.length>1?'BAB '+(activeChapter+1):'CERITA';
+function render(){
+  grid.innerHTML='';
 
- document.getElementById('story').textContent=
-   s.chapters[activeChapter];
+  const q=search.value.trim().toLowerCase();
 
- document.getElementById('progressBar').style.width=
-   ((activeChapter+1)/s.chapters.length*100)+'%';
+  const filtered=data.filter(s=>
+    (filter.value==='Semua'||s.category===filter.value) &&
+    (s.title.toLowerCase().includes(q) ||
+     s.desc.toLowerCase().includes(q))
+  );
 
- document.getElementById('prev').disabled=activeChapter===0;
- document.getElementById('next').textContent=
-   activeChapter===s.chapters.length-1?'Tutup cerita':'Bab Seterusnya →';
+  if(filtered.length===0){
+    grid.innerHTML='<p>Tiada cerita ditemui.</p>';
+    return;
+  }
 
- modal.classList.add('show');
- document.body.style.overflow='hidden';
+  filtered.forEach(s=>{
+    const index=data.indexOf(s);
+
+    const el=document.createElement('article');
+    el.className='card';
+
+    const art=document.createElement('div');
+    art.className='art';
+    art.textContent=s.icon;
+
+    const body=document.createElement('div');
+    body.className='body';
+
+    const tag=document.createElement('div');
+    tag.className='tag';
+    tag.textContent=s.category;
+
+    const h=document.createElement('h3');
+    h.textContent=s.title;
+
+    const p=document.createElement('p');
+    p.textContent=s.desc;
+
+    const meta=document.createElement('p');
+    meta.textContent=s.chapters.length>1
+      ? s.chapters.length+' bab'
+      : 'Cerita pendek';
+
+    const btn=document.createElement('button');
+    btn.className='read';
+    btn.textContent='Baca cerita →';
+    btn.onclick=()=>openStory(index,0);
+
+    body.append(tag,h,p,meta,btn);
+    el.append(art,body);
+    grid.appendChild(el);
+  });
+}
+
+function openStory(index,chapter){
+  activeStory=index;
+  activeChapter=chapter;
+
+  const s=data[index];
+
+  document.getElementById('tag').textContent=s.category;
+  document.getElementById('title').textContent=s.title;
+
+  document.getElementById('storyMeta').textContent=
+    s.chapters.length+' bab · Cerita fiksyen';
+
+  document.getElementById('chapterLabel').textContent=
+    s.chapters.length>1
+    ? 'BAB '+(chapter+1)
+    : 'CERITA';
+
+  document.getElementById('story').textContent=
+    s.chapters[chapter];
+
+  document.getElementById('progressBar').style.width=
+    ((chapter+1)/s.chapters.length*100)+'%';
+
+  document.getElementById('prev').disabled=chapter===0;
+
+  document.getElementById('next').textContent=
+    chapter===s.chapters.length-1
+    ? 'Tutup cerita'
+    : 'Bab Seterusnya →';
+
+  modal.classList.add('show');
+  document.body.style.overflow='hidden';
 }
 
 function closeStory(){
- modal.classList.remove('show');
- document.body.style.overflow='';
+  modal.classList.remove('show');
+  document.body.style.overflow='';
+  activeStory=null;
 }
 
 document.getElementById('close').onclick=closeStory;
 
 document.getElementById('prev').onclick=()=>{
- if(activeStory!==null && activeChapter>0){
-  openStory(activeStory,activeChapter-1);
- }
+  if(activeStory!==null && activeChapter>0){
+    openStory(activeStory,activeChapter-1);
+  }
 };
 
 document.getElementById('next').onclick=()=>{
- if(activeStory===null)return;
+  if(activeStory===null)return;
 
- const total=data[activeStory].chapters.length;
+  const total=data[activeStory].chapters.length;
 
- if(activeChapter<total-1){
-  openStory(activeStory,activeChapter+1);
- }else{
-  closeStory();
- }
+  if(activeChapter<total-1){
+    openStory(activeStory,activeChapter+1);
+  }else{
+    closeStory();
+  }
 };
 
 modal.addEventListener('click',e=>{
- if(e.target===modal)closeStory();
+  if(e.target===modal)closeStory();
 });
 
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeStory();
+  if(e.key==='Escape')closeStory();
 });
 
 search.addEventListener('input',render);
@@ -211,4 +282,3 @@ render();
 </script>
 </body>
 </html>
-
