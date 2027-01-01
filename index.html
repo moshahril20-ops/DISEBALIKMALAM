@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Cerita seram dan misteri fiksyen Bahasa Melayu">
 <title>Di Sebalik Malam | Cerita Seram & Misteri</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#090b10;color:#f4f4f6;font:16px/1.7 system-ui,sans-serif}
 header{padding:16px 6%;background:#10141d;border-bottom:1px solid #303544;position:sticky;top:0;z-index:4}
-.logo{font-weight:900;letter-spacing:2px}.logo span,.tag{color:#ed6876}
-nav{float:right}nav a{color:#c5c9d2;text-decoration:none;margin-left:18px}
+.logo{font-weight:900;letter-spacing:2px}
+.logo span,.tag{color:#ed6876}
+nav{float:right}
+nav a{color:#c5c9d2;text-decoration:none;margin-left:18px}
 main{max-width:1100px;margin:auto;padding:28px 18px}
 .hero{padding:55px 32px;border-radius:20px;background:linear-gradient(100deg,#0c1018,#24121ddd),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=80') center/cover;border:1px solid #54303b}
 .hero small{color:#ff929d;letter-spacing:3px;font-weight:bold}
@@ -24,7 +27,9 @@ input{flex:1;min-width:180px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#141b27;border:1px solid #30394a;border-radius:14px;overflow:hidden}
 .art{height:160px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 50% 20%,#56303b,#121823 70%)}
-.body{padding:16px}.body h3{margin:5px 0}.body p,.about p{color:#aeb6c5;font-size:14px}
+.body{padding:16px}
+.body h3{margin:5px 0}
+.body p,.about p{color:#aeb6c5;font-size:14px}
 .read,.chapter-btn{background:transparent;border:1px solid #70404a;color:#ffdce0;padding:9px 13px;border-radius:7px;cursor:pointer}
 .about{margin-top:38px;padding:22px;background:#121823;border:1px solid #30394a;border-radius:14px}
 footer{text-align:center;color:#929aaa;padding:25px;font-size:13px}
@@ -39,37 +44,62 @@ footer{text-align:center;color:#929aaa;padding:25px;font-size:13px}
 .progress span{display:block;height:100%;background:#bd3548;width:0}
 .chapter-label{color:#ff929d;font-weight:700;letter-spacing:1px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}nav{float:none;margin-top:8px}nav a{margin:0 12px 0 0}.hero{padding:35px 22px}.dialog{margin:0 auto}}
+@media(max-width:520px){
+.grid{grid-template-columns:1fr}
+nav{float:none;margin-top:8px}
+nav a{margin:0 12px 0 0}
+.hero{padding:35px 22px}
+.dialog{margin:0 auto}
+}
 </style>
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339" crossorigin="anonymous"></script>
 </head>
+
 <body>
+
 <header>
 <span class="logo">DI SEBALIK <span>MALAM</span></span>
-<nav><a href="#utama">Utama</a><a href="#cerita">Cerita</a><a href="#tentang">Tentang</a></nav>
+<nav>
+<a href="#utama">Utama</a>
+<a href="#cerita">Cerita</a>
+<a href="#tentang">Tentang</a>
+</nav>
 </header>
+
 <main id="utama">
+
 <section class="hero">
 <small>BILA MALAM MENYIMPAN RAHSIA</small>
 <h1>Berani baca<br>sampai habis?</h1>
 <p>Teroka kisah seram, misteri kehilangan dan legenda urban. Setiap cerita menyimpan teka-teki yang mungkin terbawa hingga ke malam.</p>
 <a class="btn" href="#cerita">Teroka cerita</a>
 </section>
+
 <h2 id="cerita">Koleksi Cerita</h2>
 <p style="color:#aeb6c5">Kisah fiksyen Bahasa Melayu. Baca dengan lampu terpasang!</p>
+
 <div class="tools">
 <input id="search" placeholder="Cari tajuk cerita..." aria-label="Cari tajuk cerita">
 <select id="filter" aria-label="Tapis kategori">
-<option>Semua</option><option>Seram</option><option>Misteri</option><option>Legenda Urban</option>
+<option>Semua</option>
+<option>Seram</option>
+<option>Misteri</option>
+<option>Legenda Urban</option>
 </select>
 </div>
+
 <section class="grid" id="grid"></section>
+
 <section class="about" id="tentang">
 <h2>Tentang Di Sebalik Malam</h2>
 <p>Laman koleksi cerita seram dan misteri fiksyen untuk hiburan. Semua watak, tempat dan kejadian dalam cerita rekaan ini adalah fiksyen.</p>
 </section>
+
 </main>
+
 <footer>© 2027 Di Sebalik Malam · Cerita fiksyen untuk hiburan</footer>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
 <article class="dialog">
 <button class="close" id="close">Tutup ✕</button>
@@ -85,200 +115,295 @@ footer{text-align:center;color:#929aaa;padding:25px;font-size:13px}
 </div>
 </article>
 </div>
+
 <script>
-/* Cerita asal dikekalkan. Cerita baharu ditambah sebagai siri beberapa bab. */
 const data = [
-{title:"Bilik 13",category:"Seram",icon:"🚪",desc:"Pintu hotel yang tidak pernah tercatat dalam daftar.",chapters:[
-`Aina bekerja syif malam di sebuah hotel lama. Pada pukul 2:13 pagi, telefon kaunter berdering.\n\n“Boleh hantar tuala ke bilik 13?” seorang wanita bertanya.\n\nAina memeriksa buku daftar. Hotel itu hanya mempunyai dua belas bilik di tingkat tersebut. Namun di hujung koridor, dia ternampak satu pintu dengan nombor 13.\n\nDia meletakkan tuala di hadapan pintu dan mengetuk tiga kali. Tiada jawapan.\n\nPagi esoknya, penyelia bertanya siapa yang meletakkan tuala basah di hadapan bilik stor. Pada troli itu terletak kad bilik bernombor 13 — kad yang sudah lama dibatalkan.`]},
-{title:"Penumpang Terakhir",category:"Misteri",icon:"🚌",desc:"Penumpang yang tiada dalam senarai perjalanan.",chapters:[
-`Setiap malam, Hafiz memandu bas terakhir menuju ke pekan kecil. Suatu malam hujan, seorang penumpang menaiki bas di hentian yang sudah lama ditutup.\n\nPenumpang itu duduk di kerusi paling belakang dan tidak menekan loceng. Apabila bas tiba di terminal, semua penumpang sudah turun — kecuali kerusi belakang yang kosong.\n\nDi atas tempat duduk itu ada sekeping tiket lama. Tarikh pada tiket tersebut ialah sepuluh tahun sebelum malam itu.\n\nPengurus terminal memandang tiket itu lama-lama. “Ini laluan yang sudah dihentikan selepas bas terakhir hilang tanpa jejak,” katanya.`]},
-{title:"Rumah di Hujung Jalan",category:"Legenda Urban",icon:"🏚️",desc:"Rumah kosong yang lampunya menyala setiap malam Jumaat.",chapters:[
-`Penduduk kampung selalu berpesan supaya jangan menghampiri rumah di hujung jalan. Rumah itu kosong sejak bertahun-tahun, tetapi lampu ruang tamunya menyala setiap malam Jumaat.\n\nDanish merakam rumah itu dari seberang jalan. Dalam rakaman, semua tingkap gelap.\n\nNamun apabila dia menonton semula video, kelihatan seorang wanita berdiri di sebalik langsir tingkat atas. Wanita itu memegang kertas bertulis: “Terima kasih kerana datang.”\n\nDanish menunjukkan rakaman itu kepada jiran. Jiran tersebut terdiam sebelum berkata, “Rumah itu tidak ada tingkat atas.”`]},
-{title:"Mesej Pukul 3:03",category:"Misteri",icon:"📱",desc:"Mesej daripada nombor lama yang sudah tidak digunakan.",chapters:[
-`Mira menerima mesej pada pukul 3:03 pagi: “Jangan buka tingkap.” Pengirimnya ialah nombor lama milik abangnya.\n\nDia menyangka seseorang bergurau. Beberapa saat kemudian, mesej kedua muncul: “Saya nampak lampu bilik kamu.”\n\nMira memandang tingkap. Di luar hanya hujan dan pokok bergoyang. Dia menghubungi nombor itu. Telefon di hujung talian berdering dari dalam laci meja.\n\nDi dalam laci terletak telefon lama abangnya — dengan skrin menyala dan satu mesej baharu sedang ditaip.`]},
-{title:"Peta yang Berubah",category:"Seram",icon:"🗺️",desc:"Jalan pulang yang semakin panjang setiap kali dilalui.",chapters:[
-`Sekumpulan rakan menggunakan peta lama untuk mencari jalan pintas pulang. Selepas simpang ketiga, mereka sedar papan tanda yang sama muncul berulang kali.\n\nMereka berhenti dan membuka peta. Satu jalan kecil yang tiada sebelum ini muncul, dengan nama kampung yang tidak pernah mereka dengar.\n\nApabila mengikuti jalan itu, mereka tiba semula di tempat mula — tetapi semua kereta sudah tiada.\n\nDi atas bonet kereta mereka, peta itu terbuka. Laluan pulang kini dilukis sebagai satu bulatan sempurna.`]},
-{title:"Suara dari Perigi",category:"Legenda Urban",icon:"🌫️",desc:"Suara yang memanggil nama orang dari perigi lama.",chapters:[
-`Di belakang sebuah rumah kampung terdapat perigi yang sudah ditutup dengan papan. Nenek selalu melarang cucunya bermain berhampiran tempat itu.\n\nPada suatu petang, Amir terdengar suara memanggil namanya dari arah perigi. Suara itu sama seperti suara ibunya.\n\nAmir hampir menghampiri perigi, tetapi telefon di tangannya berdering. Ibunya menelefon dari bandar dan bertanya sama ada dia sudah sampai di rumah nenek.\n\nDari belakang papan penutup, suara yang sama berbisik, “Jangan dengar cakap dia.”`]},
-{title:"Rumah Sewa Tingkat Tiga",category:"Seram",icon:"🏢",desc:"Penyewa baharu menemui satu tingkat yang tidak pernah muncul di lif.",chapters:[
-`BAB 1 — KUNCI YANG SALAH\n\nSelepas mendapat kerja di bandar, Nabil menyewa sebuah apartmen lama dengan harga yang terlalu murah. Pengurus bangunan menyerahkan dua kunci dan berpesan supaya dia tidak menggunakan lif selepas tengah malam. Nabil menganggap itu sekadar peraturan pelik sebuah bangunan tua.\n\nMalam pertama, dia pulang hampir pukul satu. Lif kosong dan lampunya berkelip. Panel hanya menunjukkan tingkat G, 1 dan 2, sedangkan unitnya berada di tingkat tiga. Dia menekan butang 2 lalu menaiki tangga.\n\nDi antara tingkat dua dan bumbung, dia ternampak satu pintu besi dengan nombor 3 yang dicat baharu. Dari celah bawah pintu, cahaya kuning memancar. Dia mendengar bunyi televisyen dan suara seseorang ketawa.\n\nPagi esoknya, Nabil bertanya kepada pengurus. Lelaki itu terus berhenti menyusun surat. “Di bangunan ini cuma ada dua tingkat kediaman,” katanya. “Kalau nampak pintu itu lagi, jangan buka.”`,
-`BAB 2 — JIRAN DI SEBALIK DINDING\n\nBeberapa hari berlalu. Nabil cuba melupakan pintu tersebut, tetapi setiap malam tepat pukul 1:17, bunyi kerusi diseret kedengaran dari siling. Pada mulanya dia menyangka jiran di atas sedang mengubah perabot. Namun apabila dia bertanya kepada penghuni sebelah, wanita itu kelihatan pucat.\n\n“Tak ada orang tinggal di atas kita,” katanya. “Dulu ada satu tingkat tambahan, tapi sudah ditutup selepas kebakaran.” Dia enggan bercerita lebih lanjut.\n\nMalam itu, Nabil menemui sekeping kertas terselit di bawah pintu rumahnya. Tulisan tangan di atasnya berbunyi: JANGAN BIARKAN MEREKA TAHU KAMU SUDAH NAMPAK.\n\nTelefon Nabil berdering. Nombor tidak dikenali. Apabila dijawab, suara lelaki berbisik, “Awak masih simpan kunci kedua?” Nabil memandang meja. Kunci kedua yang diletakkan di situ sudah tiada.`,
-`BAB 3 — PENGHUNI LAMA\n\nNabil mencari rekod bangunan di internet dan menemui berita kebakaran lama. Laporan itu menyebut beberapa penghuni dipindahkan, tetapi tiada maklumat tentang tingkat tiga. Dia kembali menemui pengurus, kali ini membawa keratan berita.\n\nWajah lelaki itu berubah. Dia mengaku pernah bekerja sebagai pengawal ketika kejadian berlaku. Selepas kebakaran, satu unit tidak dapat dibuka kerana pintunya tersekat dari dalam. Pihak pengurusan menutup seluruh aras dan memadam nombor tingkat itu daripada pelan bangunan.\n\n“Kalau begitu, siapa yang tinggal di sana?” tanya Nabil.\n\nPengurus tidak menjawab. Dari hujung koridor, lif berbunyi. Pintu terbuka walaupun tiada sesiapa menekan butang. Di dalamnya berdiri seorang lelaki memakai baju kerja yang sama seperti Nabil. Lelaki itu memegang kunci kedua.\n\nDia tersenyum dan berkata, “Akhirnya awak pulang.”`]},
-{title:"Panggilan dari Rumah Kosong",category:"Misteri",icon:"☎️",desc:"Telefon rumah yang telah terputus talian masih memanggil setiap malam.",chapters:[
-`BAB 1 — DERINGAN PERTAMA\n\nSelepas kematian datuknya, Liyana pulang ke kampung untuk mengemas rumah pusaka. Rumah itu sudah lama tidak berpenghuni. Habuk menutupi perabot, jam dinding terhenti, dan telefon lama di ruang tamu masih terletak di atas meja kecil.\n\nPada malam pertama, telefon itu berdering. Liyana hampir tidak percaya kerana talian rumah telah dipotong bertahun-tahun lalu. Dia mengangkat gagang.\n\n“Jangan tidur di bilik belakang,” kata satu suara perempuan.\n\nLiyana bertanya siapa yang menelefon. Suara itu menjawab, “Kamu belum kenal saya. Tapi saya kenal kamu sejak kecil.” Talian terputus sebelum Liyana sempat bertanya lagi.`,
-`BAB 2 — SUARA DALAM GAMBAR\n\nKeesokan harinya, Liyana bertanya kepada Mak Teh tentang telefon itu. Wajah wanita tua tersebut terus berubah. Dia menyuruh Liyana membuang telefon itu, tetapi enggan menjelaskan sebabnya.\n\nKetika menyusun album keluarga, Liyana menemui gambar lama di halaman rumah. Dalam gambar itu, dia berdiri bersama datuk dan seorang wanita yang wajahnya kabur. Di belakang gambar tertulis: “Untuk Liyana, daripada ibu.”\n\nLiyana tidak pernah mengenali ibunya. Menurut keluarga, ibunya meninggal ketika dia masih bayi. Malam itu telefon berdering lagi.\n\n“Sudah jumpa gambar itu?” tanya suara perempuan. “Sekarang tengok belakang almari.”`,
-`BAB 3 — BILIK BELAKANG\n\nDi belakang almari bilik belakang, Liyana menemui pintu kecil yang tersembunyi di sebalik papan lapis. Di dalamnya ada kotak berisi surat dan sebuah kaset. Surat terakhir ditulis oleh datuknya: dia mengaku bahawa wanita dalam gambar itu tidak meninggal di hospital seperti yang diceritakan keluarga. Dia hilang pada malam rumah dilanda banjir.\n\nLiyana memasang kaset lama. Suara ibunya kedengaran menyanyikan lagu tidur yang samar-samar diingatinya. Kemudian suara itu berubah menjadi bisikan: “Kalau telefon berbunyi lagi, jangan angkat. Saya bukan seorang yang menelefon.”\n\nTelefon di ruang tamu berdering. Kali ini, dua suara bercakap serentak dari dalam gagang yang masih terletak jauh daripadanya.`]},
-{title:"Kampung yang Hilang dari Peta",category:"Legenda Urban",icon:"🌲",desc:"Sebuah kampung muncul pada peta lama, tetapi tiada penduduk mengaku pernah mendengarnya.",chapters:[
-`BAB 1 — LALUAN LAMA\n\nFarid dan adiknya, Iman, memandu pulang selepas menghadiri kenduri. Aplikasi peta membawa mereka melalui jalan kecil yang dikelilingi pokok getah. Isyarat telefon hilang, tetapi papan tanda di tepi jalan menunjukkan nama Kampung Seri Purnama.\n\nMereka tidak pernah mendengar nama itu walaupun sudah lama tinggal di daerah tersebut. Di hujung jalan, beberapa rumah kayu kelihatan bercahaya. Seorang lelaki tua berdiri di tepi pagar dan melambai seolah-olah sudah lama menunggu.\n\n“Boleh kami tumpang bertanya jalan?” Farid bertanya. Lelaki itu tersenyum. “Jalan keluar? Esok pagi. Malam ini kamu tetamu kami.”`,
-`BAB 2 — JAM YANG TIDAK BERGERAK\n\nMereka bermalam di sebuah rumah yang disediakan penduduk. Anehnya, semua jam di rumah itu menunjukkan pukul 8:40. Ketika Farid memeriksa telefon, masa pada skrin juga berubah menjadi 8:40 walaupun baterinya hampir habis.\n\nIman terdengar kanak-kanak bermain di luar. Dia mengintai melalui tingkap dan melihat sekumpulan budak berlari tanpa bayang-bayang. Seorang daripada mereka berhenti lalu memandang tepat ke arahnya.\n\nDi meja makan, Farid menemui buku daftar tetamu. Nama mereka sudah tertulis di halaman terakhir, bersama tarikh yang belum tiba. Di bawah nama Iman tertulis satu ayat: “Yang seorang lagi akan tinggal.”`,
-`BAB 3 — JALAN KELUAR\n\nPada waktu subuh, Farid mengejutkan Iman dan berlari ke kereta. Kampung itu sunyi. Semua rumah masih ada, tetapi pintu dan tingkapnya terbuka. Di jalan utama, papan tanda nama kampung sudah reput dan terbaring di tanah.\n\nMereka akhirnya sampai ke pekan. Di balai polis, seorang pegawai tua memeriksa lokasi yang mereka tunjukkan. Dia membuka arkib surat khabar dan menemui laporan tentang sebuah kampung yang ditinggalkan selepas tanah runtuh puluhan tahun dahulu.\n\n“Tak mungkin kamu bermalam di sana,” katanya. “Jalan masuknya sudah tertimbus.” Farid mahu membantah, tetapi Iman menarik lengannya. Di tapak tangannya ada cap dakwat daripada buku daftar tetamu. Cap itu tertulis: SELAMAT DATANG KEMBALI.`]},
-{title:"Jangan Pandang Cermin Selepas Tengah Malam",category:"Seram",icon:"🪞",desc:"Pantulan seorang wanita mula bergerak walaupun tuannya diam.",chapters:[
-`BAB 1 — PANTULAN LEWAT\n\nSara membeli sebuah cermin tinggi dari kedai barangan terpakai. Penjualnya kelihatan lega apabila Sara bersetuju membawanya pulang. Dia cuma memberi satu pesanan: jangan tutup cermin itu dengan kain basah.\n\nPada malam pertama, Sara berdiri di hadapan cermin untuk menyikat rambut. Dia mengangkat tangan kanan. Pantulannya mengikut, tetapi sedikit lambat, seolah-olah gambar di permukaan kaca mempunyai kelewatan sendiri.\n\nSara menyalahkan keletihan. Namun sebelum tidur, dia melihat pantulannya masih berdiri tegak walaupun dirinya sudah berpaling meninggalkan bilik.`,
-`BAB 2 — SENYUMAN\n\nSara menutup cermin dengan kain. Tengah malam, dia terjaga kerana terdengar bunyi kuku mengetuk kaca. Tiga ketukan perlahan, berhenti, kemudian tiga lagi.\n\nDia menarik kain itu sedikit. Pantulan biliknya kelihatan kosong. Tetapi apabila Sara mendekat, seorang wanita berdiri di belakang pantulannya. Wanita itu mempunyai wajah Sara, cuma rambutnya basah dan matanya merah seperti baru menangis.\n\nSara berpaling. Tiada sesiapa di belakangnya. Apabila dia kembali memandang cermin, wanita itu sudah berada lebih dekat. Bibirnya bergerak tanpa suara sebelum satu perkataan muncul pada permukaan berkabus: TOLONG.`,
-`BAB 3 — DI SEBALIK KACA\n\nSara membawa cermin itu kembali ke kedai. Penjual yang sama menolak untuk menerimanya. Dia akhirnya mengaku cermin itu milik anak perempuannya yang hilang bertahun-tahun dahulu. Sejak kehilangan itu, cermin tersebut sering memantulkan seseorang yang tidak berada di dalam bilik.\n\nSara pulang dan mendapati kain penutup terlipat kemas di atas lantai. Di dalam pantulan, biliknya kelihatan berbeza: dindingnya berwarna pudar, perabotnya berhabuk, dan jam menunjukkan tarikh lama.\n\nWanita di dalam cermin mengetuk dari sebelah sana. “Tukar tempat dengan saya,” bisiknya. Sara berundur, tetapi pantulannya tidak. Pantulan itu mengangkat tangan dan meletakkan tapak tangannya pada kaca.\n\nDi belakang Sara, cermin bilik air mula berdering seperti telefon.`]}
+
+{
+title:"Bilik 13",
+category:"Seram",
+icon:"🚪",
+desc:"Pintu hotel yang tidak pernah tercatat dalam daftar.",
+chapters:[
+`Aina bekerja syif malam di sebuah hotel lama. Pada pukul 2:13 pagi, telefon kaunter berdering.
+
+“Boleh hantar tuala ke bilik 13?” seorang wanita bertanya.
+
+Aina memeriksa buku daftar. Hotel itu hanya mempunyai dua belas bilik di tingkat tersebut. Namun di hujung koridor, dia ternampak satu pintu dengan nombor 13.
+
+Dia meletakkan tuala di hadapan pintu dan mengetuk tiga kali. Tiada jawapan.
+
+Pagi esoknya, penyelia bertanya siapa yang meletakkan tuala basah di hadapan bilik stor. Pada troli itu terletak kad bilik bernombor 13 — kad yang sudah lama dibatalkan.`
+]
+},
+
+{
+title:"Penumpang Terakhir",
+category:"Misteri",
+icon:"🚌",
+desc:"Penumpang yang tiada dalam senarai perjalanan.",
+chapters:[
+`Setiap malam, Hafiz memandu bas terakhir menuju ke pekan kecil. Suatu malam hujan, seorang penumpang menaiki bas di hentian yang sudah lama ditutup.
+
+Penumpang itu duduk di kerusi paling belakang dan tidak menekan loceng. Apabila bas tiba di terminal, semua penumpang sudah turun — kecuali kerusi belakang yang kosong.
+
+Di atas tempat duduk itu ada sekeping tiket lama. Tarikh pada tiket tersebut ialah sepuluh tahun sebelum malam itu.
+
+Pengurus terminal memandang tiket itu lama-lama. “Ini laluan yang sudah dihentikan selepas bas terakhir hilang tanpa jejak,” katanya.`
+]
+},
+
+{
+title:"Rumah di Hujung Jalan",
+category:"Legenda Urban",
+icon:"🏚️",
+desc:"Rumah kosong yang lampunya menyala setiap malam Jumaat.",
+chapters:[
+`Penduduk kampung selalu berpesan supaya jangan menghampiri rumah di hujung jalan. Rumah itu kosong sejak bertahun-tahun, tetapi lampu ruang tamunya menyala setiap malam Jumaat.
+
+Danish merakam rumah itu dari seberang jalan. Dalam rakaman, semua tingkap gelap.
+
+Namun apabila dia menonton semula video, kelihatan seorang wanita berdiri di sebalik langsir tingkat atas. Wanita itu memegang kertas bertulis: “Terima kasih kerana datang.”
+
+Danish menunjukkan rakaman itu kepada jiran. Jiran tersebut terdiam sebelum berkata, “Rumah itu tidak ada tingkat atas.”`
+]
+},
+
+{
+title:"Mesej Pukul 3:03",
+category:"Misteri",
+icon:"📱",
+desc:"Mesej daripada nombor lama yang sudah tidak digunakan.",
+chapters:[
+`Mira menerima mesej pada pukul 3:03 pagi: “Jangan buka tingkap.” Pengirimnya ialah nombor lama milik abangnya.
+
+Dia menyangka seseorang bergurau. Beberapa saat kemudian, mesej kedua muncul: “Saya nampak lampu bilik kamu.”
+
+Mira memandang tingkap. Di luar hanya hujan dan pokok bergoyang. Dia menghubungi nombor itu. Telefon di hujung talian berdering dari dalam laci meja.
+
+Di dalam laci terletak telefon lama abangnya — dengan skrin menyala dan satu mesej baharu sedang ditaip.`
+]
+},
+
+{
+title:"Peta yang Berubah",
+category:"Seram",
+icon:"🗺️",
+desc:"Jalan pulang yang semakin panjang setiap kali dilalui.",
+chapters:[
+`Sekumpulan rakan menggunakan peta lama untuk mencari jalan pintas pulang. Selepas simpang ketiga, mereka sedar papan tanda yang sama muncul berulang kali.
+
+Mereka berhenti dan membuka peta. Satu jalan kecil yang tiada sebelum ini muncul, dengan nama kampung yang tidak pernah mereka dengar.
+
+Apabila mengikuti jalan itu, mereka tiba semula di tempat mula — tetapi semua kereta sudah tiada.
+
+Di atas bonet kereta mereka, peta itu terbuka. Laluan pulang kini dilukis sebagai satu bulatan sempurna.`
+]
+},
+
+{
+title:"Suara dari Perigi",
+category:"Legenda Urban",
+icon:"🌫️",
+desc:"Suara yang memanggil nama orang dari perigi lama.",
+chapters:[
+`Di belakang sebuah rumah kampung terdapat perigi yang sudah ditutup dengan papan. Nenek selalu melarang cucunya bermain berhampiran tempat itu.
+
+Pada suatu petang, Amir terdengar suara memanggil namanya dari arah perigi. Suara itu sama seperti suara ibunya.
+
+Amir hampir menghampiri perigi, tetapi telefon di tangannya berdering. Ibunya menelefon dari bandar dan bertanya sama ada dia sudah sampai di rumah nenek.
+
+Dari belakang papan penutup, suara yang sama berbisik, “Jangan dengar cakap dia.”`
+]
+},
+
+{
+title:"Rumah Sewa Tingkat Tiga",
+category:"Seram",
+icon:"🏢",
+desc:"Penyewa baharu menemui satu tingkat yang tidak pernah muncul di lif.",
+chapters:[
+`BAB 1 — KUNCI YANG SALAH
+
+Selepas mendapat kerja di bandar, Nabil menyewa sebuah apartmen lama dengan harga yang terlalu murah. Pengurus bangunan menyerahkan dua kunci dan berpesan supaya dia tidak menggunakan lif selepas tengah malam. Nabil menganggap itu sekadar peraturan pelik sebuah bangunan tua.
+
+Malam pertama, dia pulang hampir pukul satu. Lif kosong dan lampunya berkelip. Panel hanya menunjukkan tingkat G, 1 dan 2, sedangkan unitnya berada di tingkat tiga. Dia menekan butang 2 lalu menaiki tangga.
+
+Di antara tingkat dua dan bumbung, dia ternampak satu pintu besi dengan nombor 3 yang dicat baharu. Dari celah bawah pintu, cahaya kuning memancar. Dia mendengar bunyi televisyen dan suara seseorang ketawa.
+
+Pagi esoknya, Nabil bertanya kepada pengurus. Lelaki itu terus berhenti menyusun surat. “Di bangunan ini cuma ada dua tingkat kediaman,” katanya. “Kalau nampak pintu itu lagi, jangan buka.”`,
+
+`BAB 2 — JIRAN DI SEBALIK DINDING
+
+Beberapa hari berlalu. Nabil cuba melupakan pintu tersebut, tetapi setiap malam tepat pukul 1:17, bunyi kerusi diseret kedengaran dari siling. Pada mulanya dia menyangka jiran di atas sedang mengubah perabot. Namun apabila dia bertanya kepada penghuni sebelah, wanita itu kelihatan pucat.
+
+“Tak ada orang tinggal di atas kita,” katanya. “Dulu ada satu tingkat tambahan, tapi sudah ditutup selepas kebakaran.” Dia enggan bercerita lebih lanjut.
+
+Malam itu, Nabil menemui sekeping kertas terselit di bawah pintu rumahnya. Tulisan tangan di atasnya berbunyi: JANGAN BIARKAN MEREKA TAHU KAMU SUDAH NAMPAK.
+
+Telefon Nabil berdering. Nombor tidak dikenali. Apabila dijawab, suara lelaki berbisik, “Awak masih simpan kunci kedua?” Nabil memandang meja. Kunci kedua yang diletakkan di situ sudah tiada.`,
+
+`BAB 3 — PENGHUNI LAMA
+
+Nabil mencari rekod bangunan di internet dan menemui berita kebakaran lama. Laporan itu menyebut beberapa penghuni dipindahkan, tetapi tiada maklumat tentang tingkat tiga. Dia kembali menemui pengurus, kali ini membawa keratan berita.
+
+Wajah lelaki itu berubah. Dia mengaku pernah bekerja sebagai pengawal ketika kejadian berlaku. Selepas kebakaran, satu unit tidak dapat dibuka kerana pintunya tersekat dari dalam. Pihak pengurusan menutup seluruh aras dan memadam nombor tingkat itu daripada pelan bangunan.
+
+“Kalau begitu, siapa yang tinggal di sana?” tanya Nabil.
+
+Pengurus tidak menjawab. Dari hujung koridor, lif berbunyi. Pintu terbuka walaupun tiada sesiapa menekan butang. Di dalamnya berdiri seorang lelaki memakai baju kerja yang sama seperti Nabil. Lelaki itu memegang kunci kedua.
+
+Dia tersenyum dan berkata, “Akhirnya awak pulang.”`
+]
+},
+
+{
+title:"Panggilan dari Rumah Kosong",
+category:"Misteri",
+icon:"☎️",
+desc:"Telefon rumah yang telah terputus talian masih memanggil setiap malam.",
+chapters:[
+`BAB 1 — DERINGAN PERTAMA
+
+Selepas kematian datuknya, Liyana pulang ke kampung untuk mengemas rumah pusaka. Rumah itu sudah lama tidak berpenghuni. Habuk menutupi perabot, jam dinding terhenti, dan telefon lama di ruang tamu masih terletak di atas meja kecil.
+
+Pada malam pertama, telefon itu berdering. Liyana hampir tidak percaya kerana talian rumah telah dipotong bertahun-tahun lalu. Dia mengangkat gagang.
+
+“Jangan tidur di bilik belakang,” kata satu suara perempuan.
+
+Liyana bertanya siapa yang menelefon. Suara itu menjawab, “Kamu belum kenal saya. Tapi saya kenal kamu sejak kecil.” Talian terputus sebelum Liyana sempat bertanya lagi.`,
+
+`BAB 2 — SUARA DALAM GAMBAR
+
+Keesokan harinya, Liyana bertanya kepada Mak Teh tentang telefon itu. Wajah wanita tua tersebut terus berubah. Dia menyuruh Liyana membuang telefon itu, tetapi enggan menjelaskan sebabnya.
+
+Ketika menyusun album keluarga, Liyana menemui gambar lama di halaman rumah. Dalam gambar itu, dia berdiri bersama datuk dan seorang wanita yang wajahnya kabur. Di belakang gambar tertulis: “Untuk Liyana, daripada ibu.”
+
+Liyana tidak pernah mengenali ibunya. Menurut keluarga, ibunya meninggal ketika dia masih bayi. Malam itu telefon berdering lagi.
+
+“Sudah jumpa gambar itu?” tanya suara perempuan. “Sekarang tengok belakang almari.”`,
+
+`BAB 3 — BILIK BELAKANG
+
+Di belakang almari bilik belakang, Liyana menemui pintu kecil yang tersembunyi di sebalik papan lapis. Di dalamnya ada kotak berisi surat dan sebuah kaset. Surat terakhir ditulis oleh datuknya: dia mengaku bahawa wanita dalam gambar itu tidak meninggal di hospital seperti yang diceritakan keluarga. Dia hilang pada malam rumah dilanda banjir.
+
+Liyana memasang kaset lama. Suara ibunya kedengaran menyanyikan lagu tidur yang samar-samar diingatinya. Kemudian suara itu berubah menjadi bisikan: “Kalau telefon berbunyi lagi, jangan angkat. Saya bukan seorang yang menelefon.”
+
+Telefon di ruang tamu berdering. Kali ini, dua suara bercakap serentak dari dalam gagang yang masih terletak jauh daripadanya.`
+]
+},
+
+{
+title:"Kampung yang Hilang dari Peta",
+category:"Legenda Urban",
+icon:"🌲",
+desc:"Sebuah kampung muncul pada peta lama, tetapi tiada penduduk mengaku pernah mendengarnya.",
+chapters:[
+`BAB 1 — LALUAN LAMA
+
+Farid dan adiknya, Iman, memandu pulang selepas menghadiri kenduri. Aplikasi peta membawa mereka melalui jalan kecil yang dikelilingi pokok getah. Isyarat telefon hilang, tetapi papan tanda di tepi jalan menunjukkan nama Kampung Seri Purnama.
+
+Mereka tidak pernah mendengar nama itu walaupun sudah lama tinggal di daerah tersebut. Di hujung jalan, beberapa rumah kayu kelihatan bercahaya. Seorang lelaki tua berdiri di tepi pagar dan melambai seolah-olah sudah lama menunggu.
+
+“Boleh kami tumpang bertanya jalan?” Farid bertanya. Lelaki itu tersenyum. “Jalan keluar? Esok pagi. Malam ini kamu tetamu kami.”`,
+
+`BAB 2 — JAM YANG TIDAK BERGERAK
+
+Mereka bermalam di sebuah rumah yang disediakan penduduk. Anehnya, semua jam di rumah itu menunjukkan pukul 8:40. Ketika Farid memeriksa telefon, masa pada skrin juga berubah menjadi 8:40 walaupun baterinya hampir habis.
+
+Iman terdengar kanak-kanak bermain di luar. Dia mengintai melalui tingkap dan melihat sekumpulan budak berlari tanpa bayang-bayang. Seorang daripada mereka berhenti lalu memandang tepat ke arahnya.
+
+Di meja makan, Farid menemui buku daftar tetamu. Nama mereka sudah tertulis di halaman terakhir, bersama tarikh yang belum tiba. Di bawah nama Iman tertulis satu ayat: “Yang seorang lagi akan tinggal.”`,
+
+`BAB 3 — JALAN KELUAR
+
+Pada waktu subuh, Farid mengejutkan Iman dan berlari ke kereta. Kampung itu sunyi. Semua rumah masih ada, tetapi pintu dan tingkapnya terbuka. Di jalan utama, papan tanda nama kampung sudah reput dan terbaring di tanah.
+
+Mereka akhirnya sampai ke pekan. Di balai polis, seorang pegawai tua memeriksa lokasi yang mereka tunjukkan. Dia membuka arkib surat khabar dan menemui laporan tentang sebuah kampung yang ditinggalkan selepas tanah runtuh puluhan tahun dahulu.
+
+“Tak mungkin kamu bermalam di sana,” katanya. “Jalan masuknya sudah tertimbus.” Farid mahu membantah, tetapi Iman menarik lengannya. Di tapak tangannya ada cap dakwat daripada buku daftar tetamu. Cap itu tertulis: SELAMAT DATANG KEMBALI.`
+]
+},
+
+{
+title:"Jangan Pandang Cermin Selepas Tengah Malam",
+category:"Seram",
+icon:"🪞",
+desc:"Pantulan seorang wanita mula bergerak walaupun tuannya diam.",
+chapters:[
+`BAB 1 — PANTULAN LEWAT
+
+Sara membeli sebuah cermin tinggi dari kedai barangan terpakai. Penjualnya kelihatan lega apabila Sara bersetuju membawanya pulang. Dia cuma memberi satu pesanan: jangan tutup cermin itu dengan kain basah.
+
+Pada malam pertama, Sara berdiri di hadapan cermin untuk menyikat rambut. Dia mengangkat tangan kanan. Pantulannya mengikut, tetapi sedikit lambat, seolah-olah gambar di permukaan kaca mempunyai kelewatan sendiri.
+
+Sara menyalahkan keletihan. Namun sebelum tidur, dia melihat pantulannya masih berdiri tegak walaupun dirinya sudah berpaling meninggalkan bilik.`,
+
+`BAB 2 — SENYUMAN
+
+Sara menutup cermin dengan kain. Tengah malam, dia terjaga kerana terdengar bunyi kuku mengetuk kaca. Tiga ketukan perlahan, berhenti, kemudian tiga lagi.
+
+Dia menarik kain itu sedikit. Pantulan biliknya kelihatan kosong. Tetapi apabila Sara mendekat, seorang wanita berdiri di belakang pantulannya. Wanita itu mempunyai wajah Sara, cuma rambutnya basah dan matanya merah seperti baru menangis.
+
+Sara berpaling. Tiada sesiapa di belakangnya. Apabila dia kembali memandang cermin, wanita itu sudah berada lebih dekat. Bibirnya bergerak tanpa suara sebelum satu perkataan muncul pada permukaan berkabus: TOLONG.`,
+
+`BAB 3 — DI SEBALIK KACA
+
+Sara membawa cermin itu kembali ke kedai. Penjual yang sama menolak untuk menerimanya. Dia akhirnya mengaku cermin itu milik anak perempuannya yang hilang bertahun-tahun dahulu. Sejak kehilangan itu, cermin tersebut sering memantulkan seseorang yang tidak berada di dalam bilik.
+
+Sara pulang dan mendapati kain penutup terlipat kemas di atas lantai. Di dalam pantulan, biliknya kelihatan berbeza: dindingnya berwarna pudar, perabotnya berhabuk, dan jam menunjukkan tarikh lama.
+
+Wanita di dalam cermin mengetuk dari sebelah sana. “Tukar tempat dengan saya,” bisiknya. Sara berundur, tetapi pantulannya tidak. Pantulan itu mengangkat tangan dan meletakkan tapak tangannya pada kaca.
+
+Di belakang Sara, cermin bilik air mula berdering seperti telefon.`
+]
+}
+
 ];
 
 const grid=document.getElementById('grid');
 const search=document.getElementById('search');
 const filter=document.getElementById('filter');
 const modal=document.getElementById('modal');
-let activeStory=null,activeChapter=0;
-function render(){
- grid.innerHTML='';
- const q=search.value.trim().toLowerCase();
- data.filter(s=>(filter.value==='Semua'||s.category===filter.value)&&
- (s.title.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)))
- .forEach(s=>{
-  const index=data.indexOf(s),el=document.createElement('article');
-  el.className='card';
-  const art=document.createElement('div');art.className='art';art.textContent=s.icon;
-  const body=document.createElement('div');body.className='body';
-  const tag=document.createElement('div');tag.className='tag';tag.textContent=s.category;
-  const h=document.createElement('h3');h.textContent=s.title;
-  const p=document.createElement('p');p.textContent=s.desc;
-  const meta=document.createElement('p');meta.textContent=s.chapters.length>1?s.chapters.length+' bab':'Cerita pendek';
-  const btn=document.createElement('button');btn.className='read';btn.textContent='Baca cerita →';
-  btn.onclick=()=>openStory(index,0);
-  
-grid.appendChild(el);
- });
-}
 
-const grid=document.getElementById('grid');
-const search=document.getElementById('search');
-const filter=document.getElementById('filter');
-const modal=document.getElementById('modal');
+const tagEl=document.getElementById('tag');
+const titleEl=document.getElementById('title');
+const storyMeta=document.getElementById('storyMeta');
+const chapterLabel=document.getElementById('chapterLabel');
+const storyEl=document.getElementById('story');
+const progressBar=document.getElementById('progressBar');
+
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+const closeBtn=document.getElementById('close');
 
 let activeStory=null;
 let activeChapter=0;
 
 function render(){
-  grid.innerHTML='';
+ grid.innerHTML='';
 
-  const q=search.value.trim().toLowerCase();
+ const q=search.value.trim().toLowerCase();
 
-  const filtered=data.filter(s=>
-    (filter.value==='Semua'||s.category===filter.value) &&
-    (s.title.toLowerCase().includes(q) ||
-     s.desc.toLowerCase().includes(q))
-  );
+ const results=data.filter(s=>
+  (filter.value==='Semua'||s.category===filter.value)&&
+  (s.title.toLowerCase().includes(q)||
+   s.desc.toLowerCase().includes(q))
+ );
 
-  if(filtered.length===0){
-    grid.innerHTML='<p>Tiada cerita ditemui.</p>';
-    return;
-  }
+ results.forEach(s=>{
+  const index=data.indexOf(s);
 
-  filtered.forEach(s=>{
-    const index=data.indexOf(s);
+  const el=document.createElement('article');
+  el.className='card';
 
-    const el=document.createElement('article');
-    el.className='card';
+  const art=document.createElement('div');
+  art.className='art';
+  art.textContent=s.icon;
 
-    const art=document.createElement('div');
-    art.className='art';
-    art.textContent=s.icon;
+  const body=document.createElement('div');
+  body.className='body';
 
-    const body=document.createElement('div');
-    body.className='body';
-
-    const tag=document.createElement('div');
-    tag.className='tag';
-    tag.textContent=s.category;
-
-    const h=document.createElement('h3');
-    h.textContent=s.title;
-
-    const p=document.createElement('p');
-    p.textContent=s.desc;
-
-    const meta=document.createElement('p');
-    meta.textContent=s.chapters.length>1
-      ? s.chapters.length+' bab'
-      : 'Cerita pendek';
-
-    const btn=document.createElement('button');
-    btn.className='read';
-    btn.textContent='Baca cerita →';
-    btn.onclick=()=>openStory(index,0);
-
-    body.append(tag,h,p,meta,btn);
-    el.append(art,body);
-    grid.appendChild(el);
-  });
-}
-
-function openStory(index,chapter){
-  activeStory=index;
-  activeChapter=chapter;
-
-  const s=data[index];
-
-  document.getElementById('tag').textContent=s.category;
-  document.getElementById('title').textContent=s.title;
-
-  document.getElementById('storyMeta').textContent=
-    s.chapters.length+' bab · Cerita fiksyen';
-
-  document.getElementById('chapterLabel').textContent=
-    s.chapters.length>1
-    ? 'BAB '+(chapter+1)
-    : 'CERITA';
-
-  document.getElementById('story').textContent=
-    s.chapters[chapter];
-
-  document.getElementById('progressBar').style.width=
-    ((chapter+1)/s.chapters.length*100)+'%';
-
-  document.getElementById('prev').disabled=chapter===0;
-
-  document.getElementById('next').textContent=
-    chapter===s.chapters.length-1
-    ? 'Tutup cerita'
-    : 'Bab Seterusnya →';
-
-  modal.classList.add('show');
-  document.body.style.overflow='hidden';
-}
-
-function closeStory(){
-  modal.classList.remove('show');
-  document.body.style.overflow='';
-  activeStory=null;
-}
-
-document.getElementById('close').onclick=closeStory;
-
-document.getElementById('prev').onclick=()=>{
-  if(activeStory!==null && activeChapter>0){
-    openStory(activeStory,activeChapter-1);
-  }
-};
-
-document.getElementById('next').onclick=()=>{
-  if(activeStory===null)return;
-
-  const total=data[activeStory].chapters.length;
-
-  if(activeChapter<total-1){
-    openStory(activeStory,activeChapter+1);
-  }else{
-    closeStory();
-  }
-};
-
-modal.addEventListener('click',e=>{
-  if(e.target===modal)closeStory();
-});
-
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeStory();
-});
-
-search.addEventListener('input',render);
-filter.addEventListener('change',render);
-
-render();
-</script>
-</body>
-</html>
+  const tag=document.createElement('div');
+  tag.className='tag';
+  tag.textContent=s.catego
