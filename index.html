@@ -361,6 +361,7 @@ Di belakang Sara, cermin bilik air mula berdering seperti telefon.`
 
 ];
 
+
 const grid=document.getElementById('grid');
 const search=document.getElementById('search');
 const filter=document.getElementById('filter');
@@ -381,29 +382,147 @@ let activeStory=null;
 let activeChapter=0;
 
 function render(){
- grid.innerHTML='';
+  grid.innerHTML='';
 
- const q=search.value.trim().toLowerCase();
+  const q=search.value.trim().toLowerCase();
 
- const results=data.filter(s=>
-  (filter.value==='Semua'||s.category===filter.value)&&
-  (s.title.toLowerCase().includes(q)||
-   s.desc.toLowerCase().includes(q))
- );
+  const results=data.filter(s=>
+    (filter.value==='Semua'||s.category===filter.value)&&
+    (s.title.toLowerCase().includes(q)||
+     s.desc.toLowerCase().includes(q))
+  );
 
- results.forEach(s=>{
-  const index=data.indexOf(s);
+  if(results.length===0){
+    grid.innerHTML='<p style="color:#aeb6c5">Tiada cerita dijumpai. Cuba carian lain.</p>';
+    return;
+  }
 
-  const el=document.createElement('article');
-  el.className='card';
+  results.forEach(s=>{
+    const index=data.indexOf(s);
 
-  const art=document.createElement('div');
-  art.className='art';
-  art.textContent=s.icon;
+    const el=document.createElement('article');
+    el.className='card';
 
-  const body=document.createElement('div');
-  body.className='body';
+    const art=document.createElement('div');
+    art.className='art';
+    art.textContent=s.icon;
 
-  const tag=document.createElement('div');
-  tag.className='tag';
-  tag.textContent=s.catego
+    const body=document.createElement('div');
+    body.className='body';
+
+    const tag=document.createElement('div');
+    tag.className='tag';
+    tag.textContent=s.category;
+
+    const h=document.createElement('h3');
+    h.textContent=s.title;
+
+    const p=document.createElement('p');
+    p.textContent=s.desc;
+
+    const meta=document.createElement('p');
+    meta.textContent=s.chapters.length+' bab';
+
+    const btn=document.createElement('button');
+    btn.className='read';
+    btn.textContent='Baca cerita →';
+    btn.addEventListener('click',()=>openStory(index));
+
+    body.append(tag,h,p,meta,btn);
+    el.append(art,body);
+    grid.appendChild(el);
+  });
+}
+
+function openStory(index){
+  activeStory=index;
+  activeChapter=0;
+
+  updateReader();
+
+  modal.classList.add('show');
+  document.body.style.overflow='hidden';
+
+  closeBtn.focus();
+}
+
+function updateReader(){
+  if(activeStory===null)return;
+
+  const s=data[activeStory];
+  const total=s.chapters.length;
+
+  tagEl.textContent=s.category;
+  titleEl.textContent=s.title;
+
+  storyMeta.textContent=
+    total+' bab · Cerita fiksyen';
+
+  chapterLabel.textContent=
+    'BAB '+(activeChapter+1)+' DARIPADA '+total;
+
+  storyEl.textContent=s.chapters[activeChapter];
+  storyEl.style.whiteSpace='pre-line';
+  storyEl.style.lineHeight='1.9';
+
+  progressBar.style.width=
+    ((activeChapter+1)/total*100)+'%';
+
+  prev.disabled=activeChapter===0;
+  prev.style.opacity=prev.disabled?'0.4':'1';
+
+  next.disabled=activeChapter===total-1;
+  next.style.opacity=next.disabled?'0.4':'1';
+
+  if(total===1){
+    chapterLabel.textContent='CERITA PENDEK';
+    next.style.display='none';
+    prev.style.display='none';
+  }else{
+    next.style.display='';
+    prev.style.display='';
+  }
+}
+
+function closeStory(){
+  modal.classList.remove('show');
+  document.body.style.overflow='';
+  activeStory=null;
+}
+
+prev.addEventListener('click',()=>{
+  if(activeStory===null||activeChapter<=0)return;
+
+  activeChapter--;
+  updateReader();
+  document.querySelector('.dialog').scrollTop=0;
+});
+
+next.addEventListener('click',()=>{
+  if(activeStory===null)return;
+
+  const total=data[activeStory].chapters.length;
+
+  if(activeChapter>=total-1)return;
+
+  activeChapter++;
+  updateReader();
+  document.querySelector('.dialog').scrollTop=0;
+});
+
+closeBtn.addEventListener('click',closeStory);
+
+modal.addEventListener('click',e=>{
+  if(e.target===modal)closeStory();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modal.classList.contains('show')){
+    closeStory();
+  }
+});
+
+search.addEventListener('input',render);
+filter.addEventListener('change',render);
+
+render();
