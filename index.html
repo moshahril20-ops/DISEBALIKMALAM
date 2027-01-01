@@ -139,4 +139,76 @@ function render(){
   const meta=document.createElement('p');meta.textContent=s.chapters.length>1?s.chapters.length+' bab':'Cerita pendek';
   const btn=document.createElement('button');btn.className='read';btn.textContent='Baca cerita →';
   btn.onclick=()=>openStory(index,0);
-  body.append(tag,h,p,meta,btn);el.append(art,body);gr
+  
+grid.appendChild(el);
+ });
+}
+
+function openStory(index, chapter){
+ activeStory=index;
+ activeChapter=chapter;
+ const s=data[activeStory];
+
+ document.getElementById('tag').textContent=s.category;
+ document.getElementById('title').textContent=s.title;
+ document.getElementById('storyMeta').textContent=
+   s.chapters.length+' bab · Cerita fiksyen';
+
+ document.getElementById('chapterLabel').textContent=
+   s.chapters.length>1?'BAB '+(activeChapter+1):'CERITA';
+
+ document.getElementById('story').textContent=
+   s.chapters[activeChapter];
+
+ document.getElementById('progressBar').style.width=
+   ((activeChapter+1)/s.chapters.length*100)+'%';
+
+ document.getElementById('prev').disabled=activeChapter===0;
+ document.getElementById('next').textContent=
+   activeChapter===s.chapters.length-1?'Tutup cerita':'Bab Seterusnya →';
+
+ modal.classList.add('show');
+ document.body.style.overflow='hidden';
+}
+
+function closeStory(){
+ modal.classList.remove('show');
+ document.body.style.overflow='';
+}
+
+document.getElementById('close').onclick=closeStory;
+
+document.getElementById('prev').onclick=()=>{
+ if(activeStory!==null && activeChapter>0){
+  openStory(activeStory,activeChapter-1);
+ }
+};
+
+document.getElementById('next').onclick=()=>{
+ if(activeStory===null)return;
+
+ const total=data[activeStory].chapters.length;
+
+ if(activeChapter<total-1){
+  openStory(activeStory,activeChapter+1);
+ }else{
+  closeStory();
+ }
+};
+
+modal.addEventListener('click',e=>{
+ if(e.target===modal)closeStory();
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeStory();
+});
+
+search.addEventListener('input',render);
+filter.addEventListener('change',render);
+
+render();
+</script>
+</body>
+</html>
+
