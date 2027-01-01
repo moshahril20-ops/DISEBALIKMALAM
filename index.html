@@ -406,6 +406,95 @@ function render(){
     art.className='art';
     art.textContent=s.icon;
 
+    
+    const body=document.createElement('div');
+    body.className='body';
+
+    const tag=document.createElement('div');
+    tag.className='tag';
+    tag.textContent=s.category;
+
+    const h=document.createElement('h3');
+    h.textContent=s.title;
+
+    const p=document.createElement('p');
+    p.textContent=s.desc;
+
+    const meta=document.createElement('div');
+    meta.className='story-meta';
+    meta.textContent=s.chapters.length+' bab';
+
+    const btn=document.createElement('button');
+    btn.className='read';
+    btn.textContent='Baca cerita';
+    btn.addEventListener('click',()=>openStory(index));
+
+    body.append(tag,h,p,meta,btn);
+    el.append(art,body);
+    grid.appendChild(el);
+  });
+}
+
+function openStory(index){
+  activeStory=index;
+  activeChapter=0;
+  showChapter();
+  modal.classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function showChapter(){
+  const s=data[activeStory];
+
+  tagEl.textContent=s.category;
+  titleEl.textContent=s.title;
+  storyMeta.textContent=s.desc;
+  chapterLabel.textContent='BAB '+(activeChapter+1)+' DARIPADA '+s.chapters.length;
+  storyEl.textContent=s.chapters[activeChapter];
+
+  progressBar.style.width=((activeChapter+1)/s.chapters.length*100)+'%';
+
+  prev.disabled=activeChapter===0;
+  next.disabled=activeChapter===s.chapters.length-1;
+
+  prev.style.opacity=prev.disabled?'0.4':'1';
+  next.style.opacity=next.disabled?'0.4':'1';
+
+  next.textContent=activeChapter===s.chapters.length-1?'Tamat':'Bab Seterusnya →';
+}
+
+prev.addEventListener('click',()=>{
+  if(activeChapter>0){
+    activeChapter--;
+    showChapter();
+  }
+});
+
+next.addEventListener('click',()=>{
+  if(activeChapter<data[activeStory].chapters.length-1){
+    activeChapter++;
+    showChapter();
+  }
+});
+
+closeBtn.addEventListener('click',()=>{
+  modal.classList.remove('show');
+  document.body.style.overflow='';
+});
+
+modal.addEventListener('click',e=>{
+  if(e.target===modal){
+    modal.classList.remove('show');
+    document.body.style.overflow='';
+  }
+});
+
+search.addEventListener('input',render);
+filter.addEventListener('change',render);
+
+render();
+
+
     const body=document.createElement('div');
     body.className='body';
 
@@ -525,3 +614,7 @@ search.addEventListener('input',render);
 filter.addEventListener('change',render);
 
 render();
+
+  </script>
+</body>
+</html>
